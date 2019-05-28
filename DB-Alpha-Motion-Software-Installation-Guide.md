@@ -58,3 +58,5 @@ Finally, compile the dynamixel ros controller:
 
     cd ../.. && catkin build
 
+
+Enjoy.
