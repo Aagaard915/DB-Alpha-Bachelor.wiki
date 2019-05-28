@@ -6,7 +6,37 @@ Run the following command in your terminal:
 After it is done installing, open a new terminal and type:
 `qtcreator`
 Make a new solution with the desired files.
-Type the following in the .pro file
+Type the following in the .pro file 
+
+    CONFIG += console c++11
+    CONFIG -= app_bundle
+    
+    
+    DEFINES += QT_DEPRECATED_WARNINGS
+    
+    CONFIG += link_pkgconfig
+    PKGCONFIG += opencv
+    
+    
+    SOURCES += main.cpp \
+    
+    
+    
+(update to your own paths) 
+   
+    win32:CONFIG(release, debug|release): LIBS += -L$$PWD/../../../../usr/lib/x86_64-linux-gnu/release/ -lrealsense2
+    else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/../../../../usr/lib/x86_64-linux-gnu/debug/ -lrealsense2
+    else:unix: LIBS += -L$$PWD/../../../../usr/lib/x86_64-linux-gnu/ -lrealsense2
+    
+    INCLUDEPATH += $$PWD/../../../../usr/lib/x86_64-linux-gnu
+    DEPENDPATH += $$PWD/../../../../usr/lib/x86_64-linux-gnu
+    
+    HEADERS += \
+
+
+now you can include openCV in source.cpp file
+
+    #include<opencv2/opencv.hpp>
 
 
 # Windows 10 - OpenCV installation
