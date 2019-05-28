@@ -4,7 +4,10 @@ This guide assumes that you are running Ubuntu 18.
 Run the following command in your terminal:
 `sudo apt install libopencv-dev qtcreator qt5-qmake`
 
+
+
 # Windows 10 - OpenCV installation
+
 Download:
 [OpenCV ](https://github.com/opencv/opencv.git)
 
@@ -17,28 +20,34 @@ In the systemvariable box, find Path -> edit -> new. Add "D:\Programmer\opencv\b
 
 Open a new Visual studio project and add a source.cpp file to start your work, paste in the following: 
 
-`#include<iostream>`
-`#include<opencv2/opencv.hpp>`
-`#include<opencv2/highgui.hpp>`
-`#include <opencv2/core/core.hpp>`
 
 
-`using namespace std;`
-`using namespace cv;`
-`int main()`
-`{`
-	`Mat3b img = imread("lena.jpg"); //Remember to download an image yourself and if you dont give a path to the image, the image must be in project folder. `
-	`if (!img.data)`
-	`{`
-		`std::cout << "Image not loaded \n";`
-		`return -1;`
-	`}`
-	`namedWindow("img", WINDOW_NORMAL);`
-	`imshow("img", img);`
-	`waitKey(0);`
+    #include<iostream>
+    #include<opencv2/opencv.hpp>
+    #include<opencv2/highgui.hpp>
+    #include <opencv2/core/core.hpp>
+    
+    
+    using namespace std;
+    using namespace cv;
+    int main()
+    {
+    Mat3b img = imread("lena.jpg"); 
 
-	`return 0;`
-`}`
+Remember to download an image yourself and if you dont give a path to the image, the image must be in project folder. 
+ 
+    if (!img.data)
+    {
+    std::cout << "Image not loaded \n";
+    return -1;
+    }
+    namedWindow("img", WINDOW_NORMAL);
+    imshow("img", img);
+    waitKey(0);
+    
+    return 0;
+    }
+
 
 Right now it should give some errors because we still need to link visual studio to the different needed libaries and directories of opencv
 
