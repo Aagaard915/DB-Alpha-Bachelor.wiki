@@ -3,7 +3,10 @@ This guide assumes that you are running Ubuntu 18.
 
 Run the following command in your terminal:
 `sudo apt install libopencv-dev qtcreator qt5-qmake`
-
+After it is done installing, open a new terminal and type:
+`qtcreator`
+Make a new solution with the desired files.
+Type the following in the .pro file
 
 
 # Windows 10 - OpenCV installation
